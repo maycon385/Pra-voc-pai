@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>Feliz Dia dos Pais</title>
+  <style>
+    :root {
+      --bg1: #2a0000;
+      --bg2: #450000;
+      --accent: #ff5a5a;
+      --gold: #ffd27f;
+      --card: #2b000b;
+      --text: #fff6f6;
+    }
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      font-family: Inter, system-ui, Arial;
+      background: linear-gradient(180deg, var(--bg1), #120000);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+    }
+    .container { max-width: 960px; margin: 0 auto; padding: 18px; }
+    header { padding-top: 12px; padding-bottom: 10px; text-align: center }
+    .badge {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), #cc0000);
+      color: #2b0000;
+      font-weight: 800;
+      box-shadow: 0 8px 30px rgba(255, 90, 90, 0.12);
+    }
+    h1 {
+      font-size: 28px;
+      margin: 12px 0 6px;
+      color: var(--gold);
+      text-shadow: 0 6px 18px rgba(0,0,0,0.45);
+    }
+    p.lead { font-size: 15px; color: #ffdfdf; margin: 0 8px }
+
+    .carousel {
+      margin-top: 18px;
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+    }
+    .carousel::-webkit-scrollbar { display: none }
+    .card {
+      min-width: 78%;
+      max-width: 78%;
+      height: 300px;
+      border-radius: 14px;
+      overflow: hidden;
+      scroll-snap-align: center;
+      background: #180000;
+      box-shadow: 0 18px 50px rgba(0,0,0,0.6);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform .45s ease;
+    }
+    .thumbs {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+      justify-content: center;
+      flex-wrap: nowrap;
+      overflow: auto;
+    }
+    .thumb {
+      width: 72px;
+      height: 72px;
+      border-radius: 10px;
+      overflow: hidden;
+      flex: 0 0 auto;
+      border: 2px solid rgba(255,255,255,0.06);
+      cursor: pointer;
+    }
+    .thumb img { width: 100%; height: 100%; object-fit: cover }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+      justify-content: center;
+      align-items: center;
+    }
+    .btn {
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 0;
+      font-weight: 700;
+      cursor: pointer;
+      background: linear-gradient(90deg, var(--accent), var(--gold));
+      color: #2b0000;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+      transition: background 0.3s ease;
+    }
+    .btn:hover {
+      background: linear-gradient(90deg, var(--gold), var(--accent));
+    }
+    .btn.secondary {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.06);
+      color: var(--text);
+    }
+
+    .message-wrap {
+      margin-top: 18px;
+      background: linear-gradient(180deg, rgba(0,0,0,0.25), rgba(255,255,255,0.02));
+      padding: 14px;
+      border-radius: 12px;
+      box-shadow: 0 12px 36px rgba(0,0,0,0.6);
+      min-height: 100px;
+    }
+    .message {
+      font-size: 16px;
+      line-height: 1.5;
+      color: #fff8f8;
+      min-height: 80px;
+      white-space: pre-wrap;
+    }
+    .message .cursor {
+      display: inline-block;
+      width: 6px;
+      height: 18px;
+      background: var(--gold);
+      margin-left: 6px;
+      vertical-align: middle;
+      animation: blink 1s steps(2) infinite;
+    }
+    @keyframes blink { 50% { opacity: 0 } }
+
+    .heart {
+      position: fixed;
+      pointer-events: none;
+      z-index: 80;
+      will-change: transform, opacity;
+    }
+
+    .sticky {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 14px;
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      padding: 10px 18px;
+      pointer-events: none;
+      background: rgba(40, 0, 0, 0.85);
+      border-radius: 12px 12px 0 0;
+      box-shadow: 0 -6px 30px rgba(255, 90, 90, 0.4);
+      z-index: 100;
+    }
+    .sticky .btn {
+      pointer-events: auto;
+    }
+
+    @media(min-width:720px){
+      h1 { font-size: 36px }
+      .card { height: 420px; min-width: 68% }
+      .message { font-size: 18px }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">Presente Do Maycon</div>
+      <h1>Feliz Dia dos Pais</h1>
+      <p class="lead">Um presente feito com carinho — role e toque para revelar a surpresa.</p>
+    </header>
+
+    <div class="carousel" id="carousel">
+      <div class="card"><img src="img/Imagem do WhatsApp de 2025-08-09 à(s) 15.02.44_4253aa6b.jpg" alt="Foto 1"></div>
+      <div class="card"><img src="img/Imagem do WhatsApp de 2025-08-09 à(s) 15.02.45_1be4a4ab.jpg" alt="Foto 2"></div>
+      <div class="card"><img src="img/Imagem do WhatsApp de 2025-08-09 à(s) 15.02.45_6787f57b.jpg" alt="Foto 3"></div>
+      <div class="card"><img src="img/Imagem do WhatsApp de 2025-08-09 à(s) 15.02.45_8da07811.jpg" alt="Foto 4"></div>
+    </div>
+
+    <div class="thumbs" id="thumbs">
+      <div class="thumb" data-index="0"><img src="img/Imagem do WhatsApp de 2025-08-09 à(s) 15.02.44_4253aa6b.jpg" alt=""></div>
+      <div class="thumb" data-index="1"><img src="img/Imagem do WhatsApp de 2025-08-09 à(s) 15.02.45_1be4a4ab.jpg" alt=""></div>
+      <div class="thumb" data-index="2"><img src="img/Imagem do WhatsApp de 2025-08-09 à(s) 15.02.45_6787f57b.jpg" alt=""></div>
+      <div class="thumb" data-index="3"><img src="img/Imagem do WhatsApp de 2025-08-09 à(s) 15.02.45_8da07811.jpg" alt=""></div>
+    </div>
+
+    <div class="message-wrap" id="messageWrap">
+      <div class="message" id="message"></div>
+    </div>
+  </div>
+
+  <div class="sticky">
+    <button class="btn" id="revealBtn">Ver Mensagem</button>
+    <button class="btn" id="musicToggle">▶ Ouvir Música</button>
+    
+  </div>
+
+  <audio id="bgAudio" src="img/Lucas Lucco - 11 Vidas.mp3" preload="auto"></audio>
+
+  <script>
+    const carousel = document.getElementById('carousel');
+    const thumbs = Array.from(document.querySelectorAll('.thumb'));
+    const cards = Array.from(document.querySelectorAll('.card'));
+    thumbs.forEach(t => {
+      t.addEventListener('click', () => {
+        const i = Number(t.dataset.index);
+        const card = cards[i];
+        card.scrollIntoView({ behavior: 'smooth', inline: 'center' });
+      });
+    });
+
+    const fullMessage = `Pai,
+Não existem palavras suficientes para dizer o quanto você significa para mim. Você é meu porto seguro, minha maior inspiração e o exemplo vivo de força, coragem e generosidade.
+
+Você me ensinou a enfrentar desafios com dignidade, a valorizar as pequenas vitórias e a nunca perder a fé no caminho. Em cada conselho seu encontrei sabedoria; em cada abraço, conforto; em cada gesto, amor.
+
+Seus sacrifícios e sua dedicação moldaram quem eu sou. Sou eternamente grato por cada momento, cada ensinamento e cada risada compartilhada. Você é mais que meu pai: é meu amigo, meu mentor e meu herói.
+
+Obrigado por acreditar em mim mesmo quando eu duvidava. Obrigado por me levantar, por me ouvir e por me mostrar que com trabalho e respeito se chega longe. Tenho tanto orgulho de ser seu filho
+
+Hoje é o seu dia — e eu quero que saiba que todo esse amor e gratidão moram aqui comigo sempre. Eu te amo com todo meu coração. ❤️
+
+— Seu filho Maycon`.trim();
+
+    const messageEl = document.getElementById('message');
+    let idx = 0;
+    let typingInterval = null;
+
+    function typeMessage() {
+      messageEl.textContent = '';
+      idx = 0;
+      clearInterval(typingInterval);
+      return new Promise((resolve) => {
+        typingInterval = setInterval(() => {
+          if (idx <= fullMessage.length) {
+            messageEl.textContent = fullMessage.slice(0, idx) + (idx % 2 ? '▌' : '');
+            idx++;
+            document.getElementById('messageWrap').scrollIntoView({ behavior: 'smooth', block: 'center' });
+          } else {
+            clearInterval(typingInterval);
+            messageEl.textContent = fullMessage;
+            resolve();
+          }
+        }, 28);
+      });
+    }
+
+    const revealBtn = document.getElementById('revealBtn');
+    const audio = document.getElementById('bgAudio');
+
+    let autoScrollInterval = null;
+    function startAutoScrollCarousel() {
+      let currentIndex = 0;
+      autoScrollInterval = setInterval(() => {
+        currentIndex++;
+        if(currentIndex >= cards.length) currentIndex = 0;
+        cards[currentIndex].scrollIntoView({ behavior: 'smooth', inline: 'center' });
+      }, 4000);
+    }
+    function stopAutoScrollCarousel() {
+      if(autoScrollInterval) {
+        clearInterval(autoScrollInterval);
+        autoScrollInterval = null;
+      }
+    }
+
+    revealBtn.addEventListener('click', async () => {
+      revealBtn.disabled = true;
+      spawnHearts(18);
+      try {
+        await audio.play();
+        document.getElementById('musicToggle').textContent = '⏸ Parar Música';
+      } catch {}
+      startAutoScrollCarousel();
+      await typeMessage();
+      stopAutoScrollCarousel();
+      revealBtn.disabled = false;
+    });
+
+    let heartsTimer = null;
+    function spawnHearts(count = 12) {
+      for (let i = 0; i < count; i++) {
+        createHeart();
+      }
+      if (heartsTimer) clearInterval(heartsTimer);
+      heartsTimer = setInterval(() => createHeart(), 700);
+      setTimeout(() => { clearInterval(heartsTimer); heartsTimer = null; }, 6000);
+    }
+
+    function createHeart() {
+      const el = document.createElement('div');
+      el.className = 'heart';
+      el.innerText = '❤️';
+      const size = 14 + Math.random() * 30;
+      el.style.fontSize = size + 'px';
+      el.style.left = (10 + Math.random() * 80) + '%';
+      el.style.bottom = '-20px';
+      el.style.opacity = '1';
+      el.style.transition = 'transform 3500ms linear, opacity 3500ms linear';
+      document.body.appendChild(el);
+      requestAnimationFrame(() => {
+        el.style.transform = `translateY(-${400 + Math.random() * 350}px) rotate(${Math.random() * 60 - 30}deg)`;
+        el.style.opacity = '0';
+      });
+      setTimeout(() => el.remove(), 3800);
+    }
+
+    const musicToggle = document.getElementById('musicToggle');
+    musicToggle.addEventListener('click', () => {
+      if (audio.paused) {
+        audio.play().then(() => {
+          musicToggle.textContent = '⏸ Parar Música';
+        }).catch(() => {
+          musicToggle.textContent = '▶ Ouvir Música';
+        });
+      } else {
+        audio.pause();
+        musicToggle.textContent = '▶ Ouvir Música';
+      }
+    });
+
+    const audioBtn = document.getElementById('audioBtn');
+    audioBtn.addEventListener('click', () => {
+      if (audio.paused) {
+        audio.play().then(() => {
+          audioBtn.textContent = '⏸ Parar Áudio';
+        }).catch(() => {
+          audioBtn.textContent = '▶ Áudio';
+        });
+      } else {
+        audio.pause();
+        audioBtn.textContent = '▶ Áudio';
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') revealBtn.click();
+    });
+
+    setTimeout(() => {
+      cards[0].scrollIntoView({ behavior: 'smooth', inline: 'center' });
+    }, 220);
+  </script>
+</body>
+</html>

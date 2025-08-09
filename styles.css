@@ -1,0 +1,169 @@
+ :root {
+      --bg1: #2a0000;
+      --bg2: #450000;
+      --accent: #ff5a5a;
+      --gold: #ffd27f;
+      --card: #2b000b;
+      --text: #fff6f6;
+    }
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      font-family: Inter, system-ui, Arial;
+      background: linear-gradient(180deg, var(--bg1), #120000);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+    }
+    .container { max-width: 960px; margin: 0 auto; padding: 18px; }
+    header { padding-top: 12px; padding-bottom: 10px; text-align: center }
+    .badge {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), #cc0000);
+      color: #2b0000;
+      font-weight: 800;
+      box-shadow: 0 8px 30px rgba(255, 90, 90, 0.12);
+    }
+    h1 {
+      font-size: 28px;
+      margin: 12px 0 6px;
+      color: var(--gold);
+      text-shadow: 0 6px 18px rgba(0,0,0,0.45);
+    }
+    p.lead { font-size: 15px; color: #ffdfdf; margin: 0 8px }
+
+    .carousel {
+      margin-top: 18px;
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+    }
+    .carousel::-webkit-scrollbar { display: none }
+    .card {
+      min-width: 78%;
+      max-width: 78%;
+      height: 300px;
+      border-radius: 14px;
+      overflow: hidden;
+      scroll-snap-align: center;
+      background: #180000;
+      box-shadow: 0 18px 50px rgba(0,0,0,0.6);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform .45s ease;
+    }
+    .thumbs {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+      justify-content: center;
+      flex-wrap: nowrap;
+      overflow: auto;
+    }
+    .thumb {
+      width: 72px;
+      height: 72px;
+      border-radius: 10px;
+      overflow: hidden;
+      flex: 0 0 auto;
+      border: 2px solid rgba(255,255,255,0.06);
+      cursor: pointer;
+    }
+    .thumb img { width: 100%; height: 100%; object-fit: cover }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+      justify-content: center;
+      align-items: center;
+    }
+    .btn {
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 0;
+      font-weight: 700;
+      cursor: pointer;
+      background: linear-gradient(90deg, var(--accent), var(--gold));
+      color: #2b0000;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+      transition: background 0.3s ease;
+    }
+    .btn:hover {
+      background: linear-gradient(90deg, var(--gold), var(--accent));
+    }
+    .btn.secondary {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.06);
+      color: var(--text);
+    }
+
+    .message-wrap {
+      margin-top: 18px;
+      background: linear-gradient(180deg, rgba(0,0,0,0.25), rgba(255,255,255,0.02));
+      padding: 14px;
+      border-radius: 12px;
+      box-shadow: 0 12px 36px rgba(0,0,0,0.6);
+    }
+    .message {
+      font-size: 16px;
+      line-height: 1.5;
+      color: #fff8f8;
+      min-height: 80px;
+      white-space: pre-wrap;
+    }
+    .message .cursor {
+      display: inline-block;
+      width: 6px;
+      height: 18px;
+      background: var(--gold);
+      margin-left: 6px;
+      vertical-align: middle;
+      animation: blink 1s steps(2) infinite;
+    }
+    @keyframes blink { 50% { opacity: 0 } }
+
+    .heart {
+      position: fixed;
+      pointer-events: none;
+      z-index: 80;
+      will-change: transform, opacity;
+    }
+
+    .sticky {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 14px;
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      padding: 10px 18px;
+      pointer-events: none;
+      background: rgba(40, 0, 0, 0.85);
+      border-radius: 12px 12px 0 0;
+      box-shadow: 0 -6px 30px rgba(255, 90, 90, 0.4);
+      z-index: 100;
+    }
+    .sticky .btn {
+      pointer-events: auto;
+    }
+
+    @media(min-width:720px){
+      h1 { font-size: 36px }
+      .card { height: 420px; min-width: 68% }
+      .message { font-size: 18px }
+    }
